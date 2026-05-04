@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1: Measurements in Physics End of Unit Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #fcfcfd;
+        }
+        
+        .timer-accent { 
+            font-family: 'JetBrains Mono', monospace; 
+        }
+
+        .question-box {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .question-box:focus-within {
+            border-color: #3b82f6;
+            box-shadow: 0 4px 20px -2px rgba(59, 130, 246, 0.1);
+        }
+
+        textarea {
+            resize: none;
+            min-height: 80px;
+        }
+
+        .solution-block {
+            display: none;
+        }
+
+        .submitted .solution-block {
+            display: block;
+        }
+    </style>
+</head>
+<body class="text-slate-900 pb-20">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-4xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-lg font-extrabold tracking-tight text-slate-800">1: Measurements in Physics End of Unit Test</h1>
+                <p class="text-xs font-bold text-slate-500 uppercase tracking-widest text-balance">Topic: Uncertainty, Resolution & Vectors</p>
+            </div>
+            <div id="timer-pill" class="flex items-center gap-3 bg-slate-900 px-4 py-2 rounded-full text-white shadow-lg shadow-slate-200 transition-all duration-500">
+                <span class="text-[10px] uppercase font-black text-slate-400">Time Left</span>
+                <span id="timer" class="timer-accent text-xl font-bold">30:00</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto mt-8 px-6">
+        
+        <!-- Grade Boundary Info -->
+        <div class="bg-indigo-50 border border-indigo-100 p-4 rounded-2xl mb-10 flex gap-4 items-start">
+            <div class="p-2 bg-indigo-600 rounded-lg text-white">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <p class="text-indigo-900 text-sm leading-relaxed">
+                <strong>Marking Instructions:</strong> Provide clear working for each sub-question. Answers are automatically marked based on core concepts and numerical accuracy. Total Marks: 24.
+            </p>
+        </div>
+
+        <form id="exam-form" class="space-y-12">
+            
+            <!-- Question 1 -->
+            <div class="question-box bg-white border border-slate-200 p-8 rounded-3xl">
+                <div class="flex justify-between mb-4">
+                    <span class="text-xs font-black text-blue-600 uppercase">Question 1</span>
+                    <span class="text-xs font-bold text-slate-400">4 Marks</span>
+                </div>
+                <h2 class="text-lg font-bold mb-4">Combined Uncertainty in Derived Quantities</h2>
+                <p class="text-slate-700 mb-4 leading-relaxed">
+                    A student determines the resistivity &rho; (rho) of a wire using the formula:
+                    <br>
+                    <span class="block my-3 p-3 bg-slate-50 rounded font-mono text-center">&rho; = (R &times; A) / L</span>
+                    The student records the following measurements:
+                    <ul class="list-disc ml-8 my-3 text-slate-700 space-y-1">
+                        <li>Resistance R = 5.2 &plusmn; 0.2 &Omega;</li>
+                        <li>Length L = 1.20 &plusmn; 0.01 m</li>
+                        <li>Radius of the wire r = 0.50 &plusmn; 0.02 mm</li>
+                    </ul>
+                    The cross-sectional area is calculated using A = &pi;r&sup2;.
+                </p>
+                <div class="space-y-8">
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold">a) Calculate the percentage uncertainty in the cross-sectional area A. (2 marks)</p>
+                        <textarea id="ans-q1a" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="Enter working for 1a..."></textarea>
+                        <div id="fb-q1a" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold">b) Determine the percentage uncertainty in &rho;. (2 marks)</p>
+                        <textarea id="ans-q1b" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="Enter working for 1b..."></textarea>
+                        <div id="fb-q1b" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question-box bg-white border border-slate-200 p-8 rounded-3xl">
+                <div class="flex justify-between mb-4">
+                    <span class="text-xs font-black text-blue-600 uppercase">Question 2</span>
+                    <span class="text-xs font-bold text-slate-400">4 Marks</span>
+                </div>
+                <h2 class="text-lg font-bold mb-4">Resolution and Instrument Choice</h2>
+                <p class="text-slate-700 mb-6 leading-relaxed">
+                    A student measures the diameter of a small ball bearing using both a ruler (1 mm divisions) and a micrometer (resolution 0.01 mm). The ruler gives a reading of 12 mm, while the micrometer gives a reading of 12.36 mm.
+                </p>
+                <div class="space-y-8">
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold">a) Explain why the two measurements differ. (2 marks)</p>
+                        <textarea id="ans-q2a" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="Explain the difference..."></textarea>
+                        <div id="fb-q2a" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold">b) Evaluate which measurement is more reliable, considering both precision and possible systematic errors. (2 marks)</p>
+                        <textarea id="ans-q2b" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="Evaluate reliability..."></textarea>
+                        <div id="fb-q2b" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question-box bg-white border border-slate-200 p-8 rounded-3xl">
+                <div class="flex justify-between mb-4">
+                    <span class="text-xs font-black text-blue-600 uppercase">Question 3</span>
+                    <span class="text-xs font-bold text-slate-400">4 Marks</span>
+                </div>
+                <h2 class="text-lg font-bold mb-4">Linearising an Exponential Relationship</h2>
+                <p class="text-slate-700 mb-6 leading-relaxed">
+                    In an experiment investigating the discharge of a capacitor, the potential difference V across the capacitor varies with time t according to:
+                    <br>
+                    <span class="block my-3 p-3 bg-slate-50 rounded font-mono text-center">V = V<sub>0</sub>e<sup>-kt</sup></span>
+                    where V<sub>0</sub> and k are constants.
+                </p>
+                <div class="space-y-8">
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold">a) Describe how the student could use their data to test whether this relationship is exponential. (2 marks)</p>
+                        <textarea id="ans-q3a_exp" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="Enter description for 3a..."></textarea>
+                        <div id="fb-q3a_exp" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold">b) State what quantities should be plotted to obtain a straight-line graph. (1 mark)</p>
+                        <textarea id="ans-q3b_exp" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="Enter answer for 3b..."></textarea>
+                        <div id="fb-q3b_exp" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold">c) Explain how the value of k can be determined from the graph. (1 mark)</p>
+                        <textarea id="ans-q3c_exp" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="Enter explanation for 3c..."></textarea>
+                        <div id="fb-q3c_exp" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question-box bg-white border border-slate-200 p-8 rounded-3xl">
+                <div class="flex justify-between mb-4">
+                    <span class="text-xs font-black text-blue-600 uppercase">Question 4</span>
+                    <span class="text-xs font-bold text-slate-400">4 Marks</span>
+                </div>
+                <h2 class="text-lg font-bold mb-4">Significant Figures and Data Processing</h2>
+                <p class="text-slate-700 mb-6 leading-relaxed">
+                    A student calculates acceleration using a = 2s / t&sup2;, where 
+                    s = 1.235 m &plusmn; 0.005 m and t = 0.45 s &plusmn; 0.02 s.
+                </p>
+                <div class="space-y-8">
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold">a) Calculate the value of a. (2 marks)</p>
+                        <textarea id="ans-q4a" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="Calculate a..."></textarea>
+                        <div id="fb-q4a" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold">b) Determine the appropriate number of significant figures for the final answer and justify your choice based on uncertainty. (2 marks)</p>
+                        <textarea id="ans-q4b" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="Justify sig figs..."></textarea>
+                        <div id="fb-q4b" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="question-box bg-white border border-slate-200 p-8 rounded-3xl">
+                <div class="flex justify-between mb-4">
+                    <span class="text-xs font-black text-blue-600 uppercase">Question 5</span>
+                    <span class="text-xs font-bold text-slate-400">4 Marks</span>
+                </div>
+                <h2 class="text-lg font-bold mb-4 text-balance">Systematic Error and Experimental Design</h2>
+                <p class="text-slate-700 mb-6 leading-relaxed">
+                    In an experiment to measure the acceleration due to gravity (g) using a falling object, air resistance is neglected.
+                </p>
+                <div class="space-y-8">
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold">a) Explain how air resistance introduces a systematic error in the measured value of g. (2 marks)</p>
+                        <textarea id="ans-q5a" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="Explain systematic error..."></textarea>
+                        <div id="fb-q5a" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold">b) Suggest two improvements to the experimental design to minimise this error. (2 marks)</p>
+                        <textarea id="ans-q5b" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="Suggest improvements..."></textarea>
+                        <div id="fb-q5b" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 6 -->
+            <div class="question-box bg-white border border-slate-200 p-8 rounded-3xl">
+                <div class="flex justify-between mb-4">
+                    <span class="text-xs font-black text-blue-600 uppercase">Question 6</span>
+                    <span class="text-xs font-bold text-slate-400">4 Marks</span>
+                </div>
+                <h2 class="text-lg font-bold mb-4">Resolving Non-Perpendicular Vectors in Context</h2>
+                <p class="text-slate-700 mb-6 leading-relaxed">
+                    A rescue drone is flying in a straight line across a valley. It experiences two forces acting at an angle: a thrust force of 18 N directed 30° above the horizontal, and a wind force of 12 N acting at 120° to the direction of the thrust.
+                </p>
+                <div class="space-y-8">
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold">a) Resolve both forces into horizontal components. (2 marks)</p>
+                        <textarea id="ans-q6a" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="Resolve components..."></textarea>
+                        <div id="fb-q6a" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold">b) Calculate the resultant horizontal force acting on the drone. (1 mark)</p>
+                        <textarea id="ans-q6b" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="Calculate resultant..."></textarea>
+                        <div id="fb-q6b" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-700 mb-2 font-semibold">c) Explain how the non-perpendicular nature of the forces affects the method used to find the resultant compared to perpendicular vectors. (1 mark)</p>
+                        <textarea id="ans-q6c" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="Explain the difference in method..."></textarea>
+                        <div id="fb-q6c" class="solution-block mt-2 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" id="submit-btn" class="w-full py-6 bg-slate-900 text-white rounded-2xl font-bold text-lg hover:bg-black transition-all shadow-xl shadow-slate-200 active:scale-[0.98]">
+                Finalize and Submit Paper
+            </button>
+        </form>
+
+        <!-- Summary Section -->
+        <div id="results-card" class="hidden mt-20 p-10 bg-white border-2 border-slate-900 rounded-[2.5rem] shadow-2xl transition-all scale-95 opacity-0">
+            <h2 class="text-4xl font-black mb-8 text-center tracking-tighter">Official Assessment Result</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="p-6 bg-slate-50 rounded-3xl border border-slate-100 text-center">
+                    <div class="text-xs font-black text-slate-400 uppercase mb-2 text-balance">Points Earned</div>
+                    <div id="score-raw" class="text-5xl font-black">0/24</div>
+                </div>
+                <div class="p-6 bg-slate-50 rounded-3xl border border-slate-100 text-center">
+                    <div class="text-xs font-black text-slate-400 uppercase mb-2 text-balance">Percentage</div>
+                    <div id="score-perc" class="text-5xl font-black text-blue-600">0%</div>
+                </div>
+                <div class="p-6 bg-slate-900 rounded-3xl text-center text-white">
+                    <div class="text-xs font-black text-slate-400 uppercase mb-2 text-balance">Awarded Grade</div>
+                    <div id="score-grade" class="text-4xl font-black">U</div>
+                </div>
+            </div>
+            <div id="grade-comment" class="p-6 bg-blue-50 rounded-3xl text-blue-900 font-bold italic text-center"></div>
+        </div>
+
+    </main>
+
+    <script>
+        // --- Timer Logic ---
+        let timeInSeconds = 30 * 60;
+        const timerEl = document.getElementById('timer');
+        const timerPill = document.getElementById('timer-pill');
+        
+        const timerInterval = setInterval(() => {
+            const mins = Math.floor(timeInSeconds / 60);
+            const secs = timeInSeconds % 60;
+            timerEl.innerText = `${mins}:${secs.toString().padStart(2, '0')}`;
+            
+            if (timeInSeconds <= 300) {
+                timerPill.classList.replace('bg-slate-900', 'bg-red-600');
+                timerPill.classList.add('animate-pulse');
+            }
+            
+            if (timeInSeconds <= 0) {
+                clearInterval(timerInterval);
+                submitExam();
+            }
+            timeInSeconds--;
+        }, 1000);
+
+        // --- Marking Logic ---
+        const markingScheme = [
+            { 
+                id: 'ans-q1a', 
+                fb: 'fb-q1a', 
+                marks: 2, 
+                keywords: [['8%', '8 %', '8.0%', '4%', '0.04', '2 x 4']], 
+                sol: "<b>Solution:</b> % uncertainty in r = (0.02 / 0.50) &times; 100 = 4%. Since A = &pi;r&sup2;, % uncertainty in A = 2 &times; 4% = 8%." 
+            },
+            { 
+                id: 'ans-q1b', 
+                fb: 'fb-q1b', 
+                marks: 2, 
+                keywords: [['12.7', '12.68', '13%', '3.8', '0.83']], 
+                sol: "<b>Solution:</b> % uncertainty in R = (0.2/5.2)&times;100 &approx; 3.85%. % uncertainty in L = (0.01/1.20)&times;100 &approx; 0.83%. Total % uncertainty in &rho; = 3.85% + 8% + 0.83% &approx; 12.68% (or 12.7%)." 
+            },
+            { id: 'ans-q2a', fb: 'fb-q2a', marks: 2, keywords: [['resolution', 'smallest scale', 'micrometer 0.01', 'ruler 1mm']], sol: "<b>Solution:</b> Difference is due to instrument resolution. The micrometer (0.01 mm) is much finer than the ruler (1 mm)." },
+            { id: 'ans-q2b', fb: 'fb-q2b', marks: 2, keywords: [['micrometer', 'precision', 'reliability', 'parallax']], sol: "<b>Solution:</b> Micrometer is more reliable due to higher precision and reduced parallax/systematic error compared to a ruler." },
+            { 
+                id: 'ans-q3a_exp', 
+                fb: 'fb-q3a_exp', 
+                marks: 2, 
+                keywords: [['ln v', 'natural log', 'log v', 'straight line', 'semilog', 'points']], 
+                sol: "<b>Solution:</b> The student should plot the natural logarithm of potential difference (ln V) against time (t). If the relationship is exponential, the points will lie on a straight line." 
+            },
+            { 
+                id: 'ans-q3b_exp', 
+                fb: 'fb-q3b_exp', 
+                marks: 1, 
+                keywords: [['ln v', 'natural log', 'log v', 'time', 't']], 
+                sol: "<b>Solution:</b> The quantities to be plotted are ln V (on the y-axis) and t (on the x-axis)." 
+            },
+            { 
+                id: 'ans-q3c_exp', 
+                fb: 'fb-q3c_exp', 
+                marks: 1, 
+                keywords: [['gradient', 'slope', '-k', 'negative k']], 
+                sol: "<b>Solution:</b> The value of k is equal to the negative of the gradient of the straight-line graph (since ln V = ln V0 - kt)." 
+            },
+            { 
+                id: 'ans-q4a', 
+                fb: 'fb-q4a', 
+                marks: 2, 
+                keywords: [['12.19', '12.2', '2 x 1.235 / 0.45', '12']], 
+                sol: "<b>Solution:</b> a = (2 &times; 1.235) / (0.45)&sup2; = 2.47 / 0.2025 &approx; 12.1975 m/s&sup2;." 
+            },
+            { 
+                id: 'ans-q4b', 
+                fb: 'fb-q4b', 
+                marks: 2, 
+                keywords: [['two', '2 s.f', '2 sig', '0.45', 'least precise']], 
+                sol: "<b>Solution:</b> The final answer should be given to 2 significant figures (12 m/s&sup2;). This is because the measurement for time (0.45 s) has only 2 significant figures, which is the least precise measurement used in the calculation." 
+            },
+            { id: 'ans-q5a', fb: 'fb-q5a', marks: 2, keywords: [['lower', 'smaller', 'resistance acts up', 'net force']], sol: "<b>Solution:</b> Air resistance acts upwards, reducing net downward force, making the measured 'g' consistently smaller than the true value." },
+            { id: 'ans-q5b', fb: 'fb-q5b', marks: 2, keywords: [['vacuum', 'heavy', 'shorter', 'streamlined']], sol: "<b>Solution:</b> 1. Use a dense/heavy object. 2. Perform in a vacuum or over a very short fall distance." },
+            { id: 'ans-q6a', fb: 'fb-q6a', marks: 2, keywords: [['15.6', '10.4', '18 cos 30', '12 cos 150']], sol: "<b>Solution:</b> Thrust X = 18 cos(30&deg;) &approx; 15.6 N. Wind X = 12 cos(150&deg;) &approx; -10.4 N." },
+            { id: 'ans-q6b', fb: 'fb-q6b', marks: 1, keywords: [['5.2', 'sum', 'resultant']], sol: "<b>Solution:</b> Resultant = 15.6 N - 10.4 N = 5.2 N." },
+            { id: 'ans-q6c', fb: 'fb-q6c', marks: 1, keywords: [['resolved', 'trigonometry', 'pythagoras', 'orthogonal']], sol: "<b>Solution:</b> Non-perpendicular vectors must be resolved into components first, whereas perpendicular ones can use Pythagoras directly." }
+        ];
+
+        function calculateGrade(perc) {
+            if (perc < 15) return { g: "U / IB 1", c: "Focus on fundamental uncertainty rules and unit conversion." };
+            if (perc < 35) return { g: "E / IB 2", c: "Basic grasp of measurement. Review vector resolution." };
+            if (perc < 45) return { g: "D / IB 3", c: "Developing competency. Work on explaining systematic errors." };
+            if (perc < 55) return { g: "C / IB 4", c: "Competent performance. Refine your justification of sig figs." };
+            if (perc < 65) return { g: "B / IB 5", c: "Strong understanding. Aim for more technical scientific language." };
+            if (perc < 75) return { g: "A / IB 6", c: "Excellent conceptual grasp. Very high precision." };
+            return { g: "A* / IB 7", c: "Mastery of measurement and vectors. Outstanding detail." };
+        }
+
+        function submitExam() {
+            clearInterval(timerInterval);
+            document.body.classList.add('submitted');
+            
+            let totalMarks = 0;
+
+            markingScheme.forEach(item => {
+                const answer = document.getElementById(item.id).value.toLowerCase();
+                const feedbackEl = document.getElementById(item.fb);
+                let earned = 0;
+
+                if (answer.trim().length > 1) {
+                    item.keywords.forEach(group => {
+                        if (group.some(kw => answer.includes(kw))) {
+                            earned = item.marks;
+                        }
+                    });
+                }
+                
+                totalMarks += earned;
+                feedbackEl.innerHTML = `<p class="font-bold text-slate-800 mb-1">Examiner Mark: ${earned}/${item.marks}</p>${item.sol}`;
+                feedbackEl.classList.add(earned === item.marks ? 'border-green-200' : 'border-slate-200');
+            });
+
+            const perc = Math.round((totalMarks / 24) * 100);
+            const gradeData = calculateGrade(perc);
+
+            document.getElementById('score-raw').innerText = `${totalMarks}/24`;
+            document.getElementById('score-perc').innerText = `${perc}%`;
+            document.getElementById('score-grade').innerText = gradeData.g;
+            document.getElementById('grade-comment').innerText = gradeData.c;
+
+            const results = document.getElementById('results-card');
+            results.classList.remove('hidden');
+            setTimeout(() => {
+                results.classList.remove('scale-95', 'opacity-0');
+                results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+
+            document.querySelectorAll('textarea').forEach(el => el.disabled = true);
+            document.getElementById('submit-btn').classList.add('hidden');
+        }
+
+        document.getElementById('submit-btn').addEventListener('click', submitExam);
+    </script>
+</body>
+</html>
